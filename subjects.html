@@ -2,251 +2,158 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Subjects – IB Survival Hub</title>
-  <meta name="description" content="IB paper structure by subject, with exam strategy and the marking traps that cost students the most points." />
-  <meta property="og:title" content="Subjects — IB Survival Hub" />
-  <meta property="og:description" content="Paper structure, exam strategy and common marking traps for each IB subject." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://ibsurvivalhub.com/subjects.html" />
-  <meta name="twitter:card" content="summary" />
-
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Subjects — IB Survival Hub</title>
+  <meta name="description" content="IB subject guides: paper structure, exam strategy and the marking traps that cost the most points, for 12 Diploma subjects." />
+  <script>try{var t=localStorage.getItem("ibhub.theme");if(t)document.documentElement.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
-
-  <!-- Fix: stop browser default purple/visited link styles inside cards -->
-  <style>
-    .subjects-grid a,
-    .subjects-grid a:visited {
-      color: inherit;
-      text-decoration: none;
-    }
-    .subject-card {
-      display: block;
-      padding: 18px 18px 16px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
-    }
-    .subject-card:hover {
-      transform: translateY(-2px);
-      background: rgba(255,255,255,0.08);
-      border-color: rgba(255,255,255,0.14);
-    }
-    .subject-title {
-      font-weight: 700;
-      font-size: 14px;
-      margin: 0 0 6px;
-      color: rgba(255,255,255,0.92);
-    }
-    .subject-subtitle {
-      margin: 0;
-      font-size: 12px;
-      line-height: 1.35;
-      color: rgba(255,255,255,0.72);
-    }
-
-    .subjects-wrap {
-      width: min(1100px, calc(100% - 64px));
-      margin: 0 auto;
-      padding: 70px 0 90px;
-    }
-    .subjects-h1 {
-      margin: 0 0 6px;
-      font-size: clamp(28px, 3.2vw, 40px);
-      color: rgba(255,255,255,0.95);
-      letter-spacing: -0.02em;
-    }
-    .subjects-lead {
-      margin: 0 0 18px;
-      color: rgba(255,255,255,0.70);
-      font-size: 13px;
-    }
-    .subjects-grid {
-      margin-top: 18px;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-    @media (max-width: 900px) {
-      .subjects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .subjects-wrap { width: min(1100px, calc(100% - 36px)); }
-    }
-    @media (max-width: 560px) {
-      .subjects-grid { grid-template-columns: 1fr; }
-    }
-
-    /* Simple top header (matches your home-page vibe) */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      padding: 16px 0;
-      background: rgba(10, 10, 18, 0.35);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .topbar-inner {
-      width: min(1100px, calc(100% - 64px));
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      color: rgba(255,255,255,0.92);
-      text-decoration: none;
-    }
-    .brand-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 99px;
-      background: rgba(170, 120, 255, 0.95);
-      box-shadow: 0 0 18px rgba(170,120,255,0.55);
-    }
-    .nav {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-    .nav a {
-      color: rgba(255,255,255,0.70);
-      text-decoration: none;
-      font-size: 13px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      transition: background 160ms ease, color 160ms ease;
-    }
-    .nav a:hover {
-      background: rgba(255,255,255,0.06);
-      color: rgba(255,255,255,0.92);
-    }
-    .nav a.active {
-      background: rgba(255,255,255,0.08);
-      color: rgba(255,255,255,0.92);
-      border: 1px solid rgba(255,255,255,0.10);
-    }
-  </style>
+  <script defer src="app.js"></script>
 </head>
-
 <body>
-  <!-- Header -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-dot"></span>
-        <span>IB Survival Hub</span>
-      </a>
-
-      <nav class="nav">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="siteHeader">
+    <div class="navWrap">
+      <a class="brand" href="index.html"><span class="brandDot"></span>IB Survival Hub</a>
+      <nav class="nav" id="siteNav" aria-label="Main">
         <a href="index.html">Home</a>
-        <a class="active" href="subjects.html">Subjects</a>
+        <a href="subjects.html">Subjects</a>
         <a href="planner.html">Planner</a>
         <a href="quiz.html">Study Quiz</a>
-        <a href="resources.html">Resources</a>
+        <a href="points.html">Points</a>
         <a href="boundaries.html">Boundaries</a>
+        <a href="errorlog.html">Error Log</a>
+        <a href="resources.html">Resources</a>
       </nav>
+      <button class="iconBtn" id="themeBtn" type="button" aria-label="Toggle colour theme">☀</button>
+      <button class="iconBtn menuBtn" id="menuBtn" type="button" aria-label="Menu" aria-controls="siteNav" aria-expanded="false">☰</button>
     </div>
   </header>
+  <main id="main" class="page">
+    <span class="eyebrow">Subject guides</span>
+    <h1>Subjects</h1>
+    <p class="lead">Paper structure, study strategy and the common mark traps for each subject. Pick one to open its guide.</p>
 
-  <!-- Page -->
-  <main class="subjects-wrap">
-    <h1 class="subjects-h1">Subjects</h1>
-    <p class="subjects-lead">
-      Pick a subject. Each page has paper structure + study strategy + common mark traps.
-    </p>
+    <label for="subjectSearch">Find a subject</label>
+    <input id="subjectSearch" type="search" placeholder="Try “chem”, “essay” or “diagrams”" autocomplete="off" style="max-width:420px" />
 
-    <section class="subjects-grid">
-      <a class="subject-card" href="bio.html">
-        <p class="subject-title">Biology</p>
-        <p class="subject-subtitle">Data skills + command terms.</p>
-      </a>
-
-      <a class="subject-card" href="chem.html">
-        <p class="subject-title">Chemistry</p>
-        <p class="subject-subtitle">Units + mechanisms + calculation discipline.</p>
-      </a>
-
-      <a class="subject-card" href="physics.html">
-        <p class="subject-title">Physics</p>
-        <p class="subject-subtitle">Method marks + diagrams.</p>
-      </a>
-
-      <a class="subject-card" href="math.html">
-        <p class="subject-title">Math AA</p>
-        <p class="subject-subtitle">Steps shown + domain checks.</p>
-      </a>
-
-      <a class="subject-card" href="econ.html">
-        <p class="subject-title">Economics</p>
-        <p class="subject-subtitle">DEED structure + evaluation.</p>
-      </a>
-
-      <a class="subject-card" href="psych.html">
-        <p class="subject-title">Psychology</p>
-        <p class="subject-subtitle">Study structure + research methods.</p>
-      </a>
-
-      <a class="subject-card" href="business.html">
-        <p class="subject-title">Business</p>
-        <p class="subject-subtitle">Definitions + structure + real examples.</p>
-      </a>
-
-      <a class="subject-card" href="English.html">
-        <p class="subject-title">English</p>
-        <p class="subject-subtitle">Thesis clarity + literary analysis.</p>
-      </a>
-
-      <a class="subject-card" href="history.html">
-        <p class="subject-title">History</p>
-        <p class="subject-subtitle">Source analysis + argument + judgement.</p>
-      </a>
-
-      <a class="subject-card" href="geo.html">
-        <p class="subject-title">Geography</p>
-        <p class="subject-subtitle">Case studies + diagrams + structured evaluation.</p>
-      </a>
-
-      <a class="subject-card" href="cs.html">
-        <p class="subject-title">Computer Science</p>
-        <p class="subject-subtitle">Logic flow + trace tables.</p>
-      </a>
-
-      <a class="subject-card" href="french.html">
-        <p class="subject-title">French</p>
-        <p class="subject-subtitle">Structure + tenses + exam format.</p>
-      </a>
+    <section class="section">
+      <div class="grid" id="subjectGrid">
+        <a class="card subjectCard" href="chem.html">
+          <span class="pill">Topic drills · Data booklet · Mechanisms</span>
+          <h3>Chemistry</h3>
+          <p>Papers + calculation technique + markscheme wording</p>
+        </a>
+        <a class="card subjectCard" href="bio.html">
+          <span class="pill">Diagrams · Definitions · Application</span>
+          <h3>Biology</h3>
+          <p>Keywords, data response, command terms</p>
+        </a>
+        <a class="card subjectCard" href="physics.html">
+          <span class="pill">Free-body · Units · Reasoning</span>
+          <h3>Physics</h3>
+          <p>Method marks, assumptions, diagrams</p>
+        </a>
+        <a class="card subjectCard" href="math.html">
+          <span class="pill">Domain · Trig · Algebra</span>
+          <h3>Math AA</h3>
+          <p>SL vs HL structure + common error traps</p>
+        </a>
+        <a class="card subjectCard" href="econ.html">
+          <span class="pill">DEED · Policies · Trade</span>
+          <h3>Economics</h3>
+          <p>Diagrams + evaluation + HL Paper 3 style</p>
+        </a>
+        <a class="card subjectCard" href="psych.html">
+          <span class="pill">Studies · Critical thinking · Command terms</span>
+          <h3>Psychology</h3>
+          <p>SAQ/ERQ structure + studies bank strategy</p>
+        </a>
+        <a class="card subjectCard" href="English.html">
+          <span class="pill">Thesis · Quotes · Structure</span>
+          <h3>English Literature</h3>
+          <p>Paper 1 unseen + Paper 2 comparison</p>
+        </a>
+        <a class="card subjectCard" href="history.html">
+          <span class="pill">OPVL · Context · Judgement</span>
+          <h3>History</h3>
+          <p>Source analysis, argument, evidence</p>
+        </a>
+        <a class="card subjectCard" href="business.html">
+          <span class="pill">Tools · Balance · Realism</span>
+          <h3>Business</h3>
+          <p>Case application + evaluation + recommendation</p>
+        </a>
+        <a class="card subjectCard" href="geo.html">
+          <span class="pill">Examples · Linking · Command terms</span>
+          <h3>Geography</h3>
+          <p>Case studies, models, evaluation</p>
+        </a>
+        <a class="card subjectCard" href="cs.html">
+          <span class="pill">Logic · Complexity · Testing</span>
+          <h3>Computer Science</h3>
+          <p>Tracing, pseudocode, trade-offs</p>
+        </a>
+        <a class="card subjectCard" href="french.html">
+          <span class="pill">Phrases · Tenses · Listening</span>
+          <h3>French</h3>
+          <p>Consistency + writing structure + vocab growth</p>
+        </a>
+      </div>
+      <p class="muted" id="noMatch" hidden>No subject matches that. Missing one? Open an issue on GitHub.</p>
     </section>
   </main>
 
-<footer class="siteFooter">
-  <div class="footerLegal">
+  <script>
+    // The cards above are a fallback for when subjects.json can't be fetched
+    // (for example opening the file straight from disk). When it loads, the
+    // grid is rebuilt from the JSON, so adding a subject is a data change.
+    document.addEventListener("DOMContentLoaded", function(){
+      const grid = document.getElementById("subjectGrid");
+      const search = document.getElementById("subjectSearch");
+      const noMatch = document.getElementById("noMatch");
 
-    <p>
-      This website is open-source on 
-      <a href="https://github.com/Hassannajmi83/ib-study-planner" target="_blank" rel="noopener">
-        GitHub
-      </a>. 
-      If there are inaccurate or outdated conversions, please submit a pull request in the repository!
-    </p>
+      function filter(){
+        const q = search.value.trim().toLowerCase();
+        let shown = 0;
+        grid.querySelectorAll(".subjectCard").forEach(card => {
+          const hit = !q || card.textContent.toLowerCase().includes(q);
+          card.hidden = !hit;
+          if (hit) shown++;
+        });
+        noMatch.hidden = shown > 0;
+      }
 
-    <p>
-      Disclaimer: This work/product/service has been developed independently from and is not endorsed by the International Baccalaureate Organization. 
-      International Baccalaureate, Baccalauréat International, Bachillerato Internacional and IB are registered trademarks owned by the International Baccalaureate Organization.
-    </p>
+      fetch("subjects.json")
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(data => {
+          const esc = IBHub.escapeHtml;
+          grid.innerHTML = data.subjects.map(s => `
+            <a class="card subjectCard" href="${esc(s.href)}">
+              <span class="pill">${esc((s.tags || []).join(" · "))}</span>
+              <h3>${esc(s.name)}</h3>
+              <p>${esc(s.subtitle)}</p>
+            </a>`).join("");
+          filter();
+        })
+        .catch(() => { /* keep the static cards */ });
 
-  </div>
-</footer>
-
-  
+      search.addEventListener("input", filter);
+    });
+  </script>
+  <footer class="siteFooter">
+    <div class="footerInner">
+      <div class="footerTop">
+        <a class="brand" href="index.html"><span class="brandDot"></span>IB Survival Hub</a>
+        <nav class="footerLinks" aria-label="Footer">
+          <a href="https://github.com/Hassannajmi83/ib-study-planner" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Hassannajmi83/ib-study-planner/issues" target="_blank" rel="noopener">Report a mistake</a>
+          <a href="resources.html">Resources</a>
+        </nav>
+      </div>
+      <p class="footerLegal">Open source and free, with no accounts and no tracking. Spotted an outdated boundary or paper detail? Open an issue or a pull request on GitHub.</p>
+      <p class="footerLegal">Developed independently from, and not endorsed by, the International Baccalaureate Organization. International Baccalaureate, Baccalauréat International, Bachillerato Internacional and IB are registered trademarks owned by the International Baccalaureate Organization.</p>
+    </div>
+  </footer>
 </body>
 </html>

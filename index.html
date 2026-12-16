@@ -4,101 +4,185 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>IB Survival Hub</title>
-  <meta name="description" content="A clean, focused workspace for IB students. Revision planner, study-style quiz, subject paper guides, curated resources and a grade boundary converter." />
+  <meta name="description" content="Free tools for IB Diploma students: revision planner, IB points calculator, grade boundaries, study-style quiz, error log, subject paper guides and curated resources." />
   <meta property="og:title" content="IB Survival Hub" />
-  <meta property="og:description" content="A clean, focused workspace for IB students. Study smarter. Track smarter." />
+  <meta property="og:description" content="Free, focused tools for IB students. No accounts, no tracking, no upsell." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ibsurvivalhub.com/" />
   <meta name="twitter:card" content="summary" />
+  <script>try{var t=localStorage.getItem("ibhub.theme");if(t)document.documentElement.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
   <script defer src="app.js"></script>
 </head>
-
-
-  
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="siteHeader">
     <div class="navWrap">
       <a class="brand" href="index.html"><span class="brandDot"></span>IB Survival Hub</a>
-      <nav class="nav">
+      <nav class="nav" id="siteNav" aria-label="Main">
         <a href="index.html">Home</a>
         <a href="subjects.html">Subjects</a>
         <a href="planner.html">Planner</a>
         <a href="quiz.html">Study Quiz</a>
-        <a href="resources.html">Resources</a>
+        <a href="points.html">Points</a>
         <a href="boundaries.html">Boundaries</a>
+        <a href="errorlog.html">Error Log</a>
+        <a href="resources.html">Resources</a>
       </nav>
+      <button class="iconBtn" id="themeBtn" type="button" aria-label="Toggle colour theme">☀</button>
+      <button class="iconBtn menuBtn" id="menuBtn" type="button" aria-label="Menu" aria-controls="siteNav" aria-expanded="false">☰</button>
     </div>
   </header>
-
-  <main class="page">
-    <section class="panel">
-      <h1>IB Survival Hub</h1>
-      <p class="muted">A clean, focused workspace for IB students. Study smarter. Track smarter.</p>
-
-      <div class="hr"></div>
-
-      <div class="grid">
-        <a class="card" href="subjects.html" style="text-decoration:none;color:inherit">
-          <div class="pill">Subjects</div>
-          <h3>Paper structure + traps</h3>
-          <p class="muted">Each subject page has papers + study strategy + common mark traps.</p>
-        </a>
-
-        <a class="card" href="planner.html" style="text-decoration:none;color:inherit">
-          <div class="pill">Planner</div>
-          <h3>Weekly plan generator</h3>
-          <p class="muted">Build a realistic weekly plan based on hours + exam date.</p>
-        </a>
-
-        <a class="card" href="quiz.html" style="text-decoration:none;color:inherit">
-          <div class="pill">Study Quiz</div>
-          <h3>Find your study style</h3>
-          <p class="muted">Quick check → recommends study method + routine for your situation.</p>
-        </a>
-
-        <a class="card" href="resources.html" style="text-decoration:none;color:inherit">
-          <div class="pill">Resources</div>
-          <h3>Safe links only</h3>
-          <p class="muted">Clean list of legit websites (no piracy / repost links).</p>
-        </a>
-
-        <a class="card" href="boundaries.html" style="text-decoration:none;color:inherit">
-          <div class="pill">Grade Boundaries</div>
-          <h3>Session + timezone</h3>
-          <p class="muted">Pick a subject and see the grade boundaries you pasted in.</p>
-        </a>
-
-        <div class="card">
-          <div class="pill">Note</div>
-          <h3>Keep it simple</h3>
-          <p class="muted">This site is meant to reduce chaos — not become another project.</p>
-        </div>
+  <main id="main" class="page">
+    <section class="homeHero">
+      <span class="eyebrow">For IB Diploma students</span>
+      <h1>Survive the IB with <span class="gradText">less chaos</span>.</h1>
+      <p class="lead">Small, focused tools that each do one job: plan your revision, work out your points, check boundaries and stop repeating the same mistakes. Free, no account, nothing tracked. Your data stays in your browser.</p>
+      <div class="heroActions">
+        <a class="btn" href="planner.html">Build a revision plan</a>
+        <a class="btn ghost" href="points.html">Calculate my points</a>
       </div>
-
-      <p class="small" style="margin-top:14px;">Built for CAS: tech + service + user-focused tool.</p>
     </section>
+
+    <section class="card section" aria-labelledby="countTitle">
+      <div class="countdown">
+        <div>
+          <span class="eyebrow" id="countTitle">Exam countdown</span>
+          <div class="countBig" id="countNum">–</div>
+          <p class="muted" id="countText" style="margin:6px 0 0">Set the date of your first exam to start the countdown.</p>
+        </div>
+        <form class="countForm" id="countForm">
+          <div>
+            <label for="examDate">First exam date</label>
+            <input id="examDate" type="date" required />
+          </div>
+          <button type="submit">Save</button>
+          <button type="button" class="ghost" id="countClear" hidden>Clear</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="sectionHead">
+      <h2>Tools</h2>
+      <span class="muted">Everything is saved on this device only.</span>
+    </div>
+
+    <div class="grid">
+      <a class="card toolCard" href="planner.html">
+        <span class="arrow">→</span>
+        <div class="toolIcon" aria-hidden="true">🗓️</div>
+        <h3>Revision planner</h3>
+        <p class="muted">A day-by-day plan that moves from content to past papers as the exam gets closer, and gives weak subjects more days. Printable.</p>
+      </a>
+      <a class="card toolCard" href="points.html">
+        <span class="arrow">→</span>
+        <div class="toolIcon" aria-hidden="true">🎯</div>
+        <h3>Points calculator</h3>
+        <p class="muted">Enter predicted grades, TOK and EE. Get your total out of 45 and a check against every diploma pass condition.</p>
+      </a>
+      <a class="card toolCard" href="boundaries.html">
+        <span class="arrow">→</span>
+        <div class="toolIcon" aria-hidden="true">📊</div>
+        <h3>Grade boundaries</h3>
+        <p class="muted">Type a percentage and see the grade it gets in SL and HL, by subject, from the May 2025 boundaries.</p>
+      </a>
+      <a class="card toolCard" href="quiz.html">
+        <span class="arrow">→</span>
+        <div class="toolIcon" aria-hidden="true">🧠</div>
+        <h3>Study-style quiz</h3>
+        <p class="muted">Five quick questions about how you study now. Get a method and a weekly routine that fits.</p>
+      </a>
+      <a class="card toolCard" href="errorlog.html">
+        <span class="arrow">→</span>
+        <div class="toolIcon" aria-hidden="true">📝</div>
+        <h3>Error log</h3>
+        <p class="muted">Every time you lose marks, write down why and the rule that fixes it. Export it before the exam.</p>
+      </a>
+      <a class="card toolCard" href="subjects.html">
+        <span class="arrow">→</span>
+        <div class="toolIcon" aria-hidden="true">📚</div>
+        <h3>Subject guides</h3>
+        <p class="muted">Paper structure, strategy and the mark traps for 12 subjects, from Biology to French.</p>
+      </a>
+    </div>
+
+    <div class="sectionHead">
+      <h2>Why this exists</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>No paywalls</h3>
+        <p class="muted">Most IB sites are link dumps or subscriptions. Every tool here is free and stays free.</p>
+      </div>
+      <div class="card">
+        <h3>No account, no tracking</h3>
+        <p class="muted">Inputs are saved in your own browser with localStorage. Nothing is sent anywhere.</p>
+      </div>
+      <div class="card">
+        <h3>Open source</h3>
+        <p class="muted">Built as a CAS project. The code is on <a href="https://github.com/Hassannajmi83/ib-study-planner" target="_blank" rel="noopener">GitHub</a>, and corrections are welcome.</p>
+      </div>
+    </div>
   </main>
 
+  <script>
+    document.addEventListener("DOMContentLoaded", function(){
+      const form = document.getElementById("countForm");
+      const input = document.getElementById("examDate");
+      const num = document.getElementById("countNum");
+      const text = document.getElementById("countText");
+      const clear = document.getElementById("countClear");
+
+      function render(){
+        const date = IBHub.getExamDate();
+        const days = IBHub.daysUntilExam();
+        clear.hidden = !date;
+        if (date) input.value = date;
+        if (days === null){
+          num.textContent = "–";
+          text.textContent = "Set the date of your first exam to start the countdown.";
+          return;
+        }
+        const nice = new Date(date + "T00:00:00").toLocaleDateString(undefined, { weekday:"long", month:"long", day:"numeric", year:"numeric" });
+        if (days > 0){
+          num.innerHTML = days + "<small>" + (days === 1 ? "day" : "days") + " to go</small>";
+          text.innerHTML = "Until " + IBHub.escapeHtml(nice) + ". That's about " + Math.floor(days / 7) + " weeks. <a href=\"planner.html\">Plan them →</a>";
+        } else if (days === 0){
+          num.textContent = "Today";
+          text.textContent = "Exam day. Sleep, eat, read the question twice. Good luck.";
+        } else {
+          num.textContent = "Done";
+          text.textContent = "That date has passed. Set your next exam to restart the countdown.";
+        }
+      }
+
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        IBHub.setExamDate(input.value);
+        render();
+      });
+      clear.addEventListener("click", () => {
+        IBHub.setExamDate(null);
+        input.value = "";
+        render();
+      });
+      render();
+    });
+  </script>
   <footer class="siteFooter">
-  <div class="footerLegal">
-
-    <p>
-      This website is open-source on 
-      <a href="https://github.com/Hassannajmi83/ib-study-planner" target="_blank" rel="noopener">
-        GitHub
-      </a>. 
-      If there are inaccurate or outdated conversions, please submit a pull request in the repository!
-    </p>
-
-    <p>
-      Disclaimer: This work/product/service has been developed independently from and is not endorsed by the International Baccalaureate Organization. 
-      International Baccalaureate, Baccalauréat International, Bachillerato Internacional and IB are registered trademarks owned by the International Baccalaureate Organization.
-    </p>
-
-  </div>
-</footer>
-
-  
+    <div class="footerInner">
+      <div class="footerTop">
+        <a class="brand" href="index.html"><span class="brandDot"></span>IB Survival Hub</a>
+        <nav class="footerLinks" aria-label="Footer">
+          <a href="https://github.com/Hassannajmi83/ib-study-planner" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Hassannajmi83/ib-study-planner/issues" target="_blank" rel="noopener">Report a mistake</a>
+          <a href="resources.html">Resources</a>
+        </nav>
+      </div>
+      <p class="footerLegal">Open source and free, with no accounts and no tracking. Spotted an outdated boundary or paper detail? Open an issue or a pull request on GitHub.</p>
+      <p class="footerLegal">Developed independently from, and not endorsed by, the International Baccalaureate Organization. International Baccalaureate, Baccalauréat International, Bachillerato Internacional and IB are registered trademarks owned by the International Baccalaureate Organization.</p>
+    </div>
+  </footer>
 </body>
 </html>

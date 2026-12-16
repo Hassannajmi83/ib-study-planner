@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IB Points Calculator — IB Survival Hub</title>
+  <meta name="description" content="Work out your IB Diploma total out of 45 from your six subject grades, TOK and Extended Essay, and check it against every diploma passing condition." />
+  <meta property="og:title" content="IB Points Calculator — IB Survival Hub" />
+  <meta property="og:description" content="Your IB total out of 45, with core points and a check against every pass condition." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ibsurvivalhub.com/points.html" />
+  <script>try{var t=localStorage.getItem("ibhub.theme");if(t)document.documentElement.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="app.js"></script>
+  <script defer src="points.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="siteHeader">
+    <div class="navWrap">
+      <a class="brand" href="index.html"><span class="brandDot"></span>IB Survival Hub</a>
+      <nav class="nav" id="siteNav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="subjects.html">Subjects</a>
+        <a href="planner.html">Planner</a>
+        <a href="quiz.html">Study Quiz</a>
+        <a href="points.html">Points</a>
+        <a href="boundaries.html">Boundaries</a>
+        <a href="errorlog.html">Error Log</a>
+        <a href="resources.html">Resources</a>
+      </nav>
+      <button class="iconBtn" id="themeBtn" type="button" aria-label="Toggle colour theme">☀</button>
+      <button class="iconBtn menuBtn" id="menuBtn" type="button" aria-label="Menu" aria-controls="siteNav" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <main id="main" class="page">
+    <span class="eyebrow">Out of 45</span>
+    <h1>Points calculator</h1>
+    <p class="lead">Enter your predicted or actual grades. You get your total, your core points from TOK and the Extended Essay, and a check against each diploma passing condition.</p>
+
+    <div class="row section">
+      <div class="card">
+        <h2>Subjects</h2>
+        <div class="subjRow subjHead" aria-hidden="true"><span>Subject</span><span>Level</span><span>Grade</span></div>
+        <div id="subjectRows"></div>
+
+        <div class="hr"></div>
+        <h2>Core</h2>
+        <div class="grid grid-2" style="gap:12px">
+          <div>
+            <label for="tok" style="margin-top:0">Theory of Knowledge</label>
+            <select id="tok"></select>
+          </div>
+          <div>
+            <label for="ee" style="margin-top:0">Extended Essay</label>
+            <select id="ee"></select>
+          </div>
+        </div>
+        <label class="techItem" style="margin-top:14px">
+          <input type="checkbox" id="cas" />
+          <span>CAS requirements met (or on track)</span>
+        </label>
+        <div class="btnRow" style="margin-top:14px">
+          <button type="button" class="ghost" id="pointsReset">Reset</button>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card" id="pointsOut" aria-live="polite"></div>
+        <div class="card">
+          <h3>Core points matrix</h3>
+          <p class="small">Your TOK and EE grades combine into 0 to 3 bonus points. An E in either one fails the diploma.</p>
+          <div style="overflow-x:auto"><table class="matrix" id="matrix"></table></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="small section">Conditions follow the IB's published <a href="https://ibo.org/about-the-ib/what-it-means-to-be-an-ib-student/recognizing-student-achievement/about-assessment/dp-passing-criteria/" target="_blank" rel="noopener">DP passing criteria</a>. Your school's predicted grades and the final award are up to the IB, so treat this as a planning tool. Some special cases, such as a bilingual diploma or a retake session, are not modelled.</p>
+  </main>
+  <footer class="siteFooter">
+    <div class="footerInner">
+      <div class="footerTop">
+        <a class="brand" href="index.html"><span class="brandDot"></span>IB Survival Hub</a>
+        <nav class="footerLinks" aria-label="Footer">
+          <a href="https://github.com/Hassannajmi83/ib-study-planner" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Hassannajmi83/ib-study-planner/issues" target="_blank" rel="noopener">Report a mistake</a>
+          <a href="resources.html">Resources</a>
+        </nav>
+      </div>
+      <p class="footerLegal">Open source and free, with no accounts and no tracking. Spotted an outdated boundary or paper detail? Open an issue or a pull request on GitHub.</p>
+      <p class="footerLegal">Developed independently from, and not endorsed by, the International Baccalaureate Organization. International Baccalaureate, Baccalauréat International, Bachillerato Internacional and IB are registered trademarks owned by the International Baccalaureate Organization.</p>
+    </div>
+  </footer>
+</body>
+</html>

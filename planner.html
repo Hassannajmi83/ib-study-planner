@@ -9,83 +9,89 @@
   <meta property="og:description" content="A day-by-day IB revision plan built around your hours, your exam date and your weakest subjects." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ibsurvivalhub.com/planner.html" />
+  <script>try{var t=localStorage.getItem("ibhub.theme");if(t)document.documentElement.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
   <script defer src="app.js"></script>
   <script defer src="planner.js"></script>
 </head>
-
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="siteHeader">
     <div class="navWrap">
       <a class="brand" href="index.html"><span class="brandDot"></span>IB Survival Hub</a>
-      <nav class="nav">
+      <nav class="nav" id="siteNav" aria-label="Main">
         <a href="index.html">Home</a>
         <a href="subjects.html">Subjects</a>
         <a href="planner.html">Planner</a>
         <a href="quiz.html">Study Quiz</a>
-        <a href="resources.html">Resources</a>
+        <a href="points.html">Points</a>
         <a href="boundaries.html">Boundaries</a>
+        <a href="errorlog.html">Error Log</a>
+        <a href="resources.html">Resources</a>
       </nav>
+      <button class="iconBtn" id="themeBtn" type="button" aria-label="Toggle colour theme">☀</button>
+      <button class="iconBtn menuBtn" id="menuBtn" type="button" aria-label="Menu" aria-controls="siteNav" aria-expanded="false">☰</button>
     </div>
   </header>
+  <main id="main" class="page">
+    <span class="eyebrow">Revision planner</span>
+    <h1>Study planner</h1>
+    <p class="lead">Enter your hours per day, days until the exam and your subjects. The plan moves from learning content toward past papers as the exam gets closer.</p>
 
-  <main class="page">
-    <section class="panel">
-      <h1>Study Planner</h1>
-      <p class="muted">Time management only. Enter your hours per day, days until the exam, and your subjects. The plan shifts from content toward past papers as the exam gets closer.</p>
-
-      <div class="hr"></div>
-
-      <div class="row">
-        <div>
-          <label>Hours per day</label>
-          <input id="hoursPerDay" type="number" min="0.5" step="0.5" placeholder="Example: 2" />
-
-          <label>Days until exam</label>
-          <input id="daysUntil" type="number" min="1" step="1" placeholder="Example: 14" />
-
-          <label>Your courses (one per line)</label>
-          <textarea id="courseList" rows="6" placeholder="Chemistry HL, 3&#10;Math AA HL, 2&#10;English SL"></textarea>
-          <p class="muted">Add a number after a comma to say how much a subject needs. 1 is normal, 5 is struggling. No number means 1.</p>
-
-          <button id="btnGenerate">Generate</button>
+    <div class="row section noPrint">
+      <div class="card">
+        <div class="grid grid-2" style="gap:0 12px">
+          <div>
+            <label for="hoursPerDay" style="margin-top:0">Hours per day</label>
+            <input id="hoursPerDay" type="number" min="0.5" step="0.5" placeholder="e.g. 2" />
+          </div>
+          <div>
+            <label for="daysUntil" style="margin-top:0">Days until exam</label>
+            <input id="daysUntil" type="number" min="1" step="1" placeholder="e.g. 14" />
+          </div>
         </div>
+        <p class="small" id="examHint" hidden style="margin-top:8px"></p>
 
-        <div class="card">
-          <div class="pill">Rules</div>
-          <ol class="muted">
-            <li>Weaker subjects come up more often, but stay spread out</li>
-            <li>Early days: mostly content. Later days: mostly past papers</li>
-            <li>Short, consistent sessions win</li>
-            <li>Your inputs are saved on this device</li>
-          </ol>
+        <label for="courseList">Your subjects (one per line)</label>
+        <textarea id="courseList" rows="6" placeholder="Chemistry HL, 3&#10;Math AA HL, 2&#10;English SL"></textarea>
+        <p class="small">Add a number after a comma for how much a subject needs: 1 is fine, 5 is struggling. No number means 1.</p>
+
+        <div class="btnRow">
+          <button id="btnGenerate" type="button">Generate plan</button>
+          <button id="btnPrint" type="button" class="ghost" hidden>Print / save as PDF</button>
         </div>
       </div>
 
-      <div id="planOut" class="out">
-        <div class="muted">Press Generate to see a plan.</div>
+      <div class="card">
+        <span class="pill">How it works</span>
+        <ol class="muted" style="margin-top:12px">
+          <li>Weaker subjects come up more often, but stay spread out instead of bunching together.</li>
+          <li>Early days are mostly content. Later days are mostly past papers and review.</li>
+          <li>Short, consistent sessions beat marathon days.</li>
+          <li>Set your exam date on the <a href="index.html">home page</a> and the plan shows real dates.</li>
+          <li>Your inputs are saved on this device only.</li>
+        </ol>
       </div>
-    </section>
+    </div>
+
+    <div id="planOut" class="out" aria-live="polite">
+      <p class="muted" style="margin:0">Press Generate to see your plan.</p>
+    </div>
   </main>
-
-<footer class="siteFooter">
-  <div class="footerLegal">
-
-    <p>
-      This website is open-source on 
-      <a href="https://github.com/Hassannajmi83/ib-study-planner" target="_blank" rel="noopener">
-        GitHub
-      </a>. 
-      If there are inaccurate or outdated conversions, please submit a pull request in the repository!
-    </p>
-
-    <p>
-      Disclaimer: This work/product/service has been developed independently from and is not endorsed by the International Baccalaureate Organization. 
-      International Baccalaureate, Baccalauréat International, Bachillerato Internacional and IB are registered trademarks owned by the International Baccalaureate Organization.
-    </p>
-
-  </div>
-</footer>
-
+  <footer class="siteFooter">
+    <div class="footerInner">
+      <div class="footerTop">
+        <a class="brand" href="index.html"><span class="brandDot"></span>IB Survival Hub</a>
+        <nav class="footerLinks" aria-label="Footer">
+          <a href="https://github.com/Hassannajmi83/ib-study-planner" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Hassannajmi83/ib-study-planner/issues" target="_blank" rel="noopener">Report a mistake</a>
+          <a href="resources.html">Resources</a>
+        </nav>
+      </div>
+      <p class="footerLegal">Open source and free, with no accounts and no tracking. Spotted an outdated boundary or paper detail? Open an issue or a pull request on GitHub.</p>
+      <p class="footerLegal">Developed independently from, and not endorsed by, the International Baccalaureate Organization. International Baccalaureate, Baccalauréat International, Bachillerato Internacional and IB are registered trademarks owned by the International Baccalaureate Organization.</p>
+    </div>
+  </footer>
 </body>
 </html>
