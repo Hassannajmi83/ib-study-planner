@@ -102,23 +102,40 @@ function escapeHtml(s){
   ));
 }
 
+// If the student saved an exam date, label each day with its real date,
+// counting back from the exam so the last day of the plan is exam eve.
+function dayLabel(day, daysUntil){
+  const left = IBHub.daysUntilExam();
+  if (left === null || left < 1) return "";
+  const date = new Date();
+  date.setHours(0, 0, 0, 0);
+  date.setDate(date.getDate() + (left - daysUntil) + (day - 1));
+  return date.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+}
+
 function render(plan, courses){
   const tally = countDays(plan, courses);
   const summary = Object.keys(tally)
     .map(name => `${escapeHtml(name)}: ${tally[name]} day${tally[name] === 1 ? "" : "s"}`)
     .join(" &middot; ");
 
-  let html = `<h3 style="margin:0 0 8px;">Your plan</h3>`;
+  let html = `<h2>Your plan</h2>`;
   html += `<p class="muted">${summary}</p>`;
-  html += `<p class="muted">Early days lean on learning content. Later days lean on past papers and review.</p>`;
-  html += `<ol>`;
+  html += `<div class="legend"><span><i style="background:var(--accent)"></i>Content</span>` +
+          `<span><i style="background:var(--accent-2)"></i>Practice</span>` +
+          `<span><i style="background:var(--good)"></i>Review</span></div>`;
+  html += `<ol class="planList">`;
   plan.forEach(p => {
-    html += `<li>
-      <b>Day ${p.day} &mdash; ${escapeHtml(p.course)}</b>
-      <span class="pill">${p.phase}</span><br/>
-      <span class="muted">Content:</span> ${p.content} min &middot;
-      <span class="muted">Practice:</span> ${p.practice} min &middot;
-      <span class="muted">Review:</span> ${p.review} min
+    const total = p.content + p.practice + p.review || 1;
+    const date = dayLabel(p.day, plan.length);
+    html += `<li class="planDay">
+      <span class="dayNum">Day ${p.day}${date ? `<span class="dayDate">${date}</span>` : ""}</span>
+      <span><b>${escapeHtml(p.course)}</b><br/>
+        <span class="small">Content ${p.content} min &middot; Practice ${p.practice} min &middot; Review ${p.review} min</span></span>
+      <span class="pill">${p.phase}</span>
+      <span class="planBar" aria-hidden="true">
+        <span style="width:${p.content / total * 100}%"></span><span style="width:${p.practice / total * 100}%"></span><span style="width:${p.review / total * 100}%"></span>
+      </span>
     </li>`;
   });
   html += `</ol>`;
@@ -144,7 +161,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const out = document.getElementById("planOut");
   const btn = document.getElementById("btnGenerate");
 
+  const printBtn = document.getElementById("btnPrint");
+  const examHint = document.getElementById("examHint");
+
   if (!btn || !out) return;
+
+  printBtn.addEventListener("click", () => window.print());
 
   function generate(){
     const hours = parseFloat(hoursEl.value);
@@ -152,7 +174,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const courses = parseCourses(coursesEl.value);
 
     if (!hours || !days || courses.length === 0){
-      out.innerHTML = `<div class="muted">Fill in your hours, days, and at least one course.</div>`;
+      out.innerHTML = `<p class="muted" style="margin:0">Fill in your hours, days and at least one subject.</p>`;
+      printBtn.hidden = true;
       return;
     }
 
@@ -161,6 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const plan = buildPlan(hoursSafe, daysSafe, courses);
     out.innerHTML = render(plan, courses);
+    printBtn.hidden = false;
     save({ hours: hoursEl.value, days: daysEl.value, courses: coursesEl.value });
   }
 
@@ -172,6 +196,29 @@ document.addEventListener("DOMContentLoaded", () => {
     hoursEl.value = saved.hours || "";
     daysEl.value = saved.days || "";
     coursesEl.value = saved.courses || "";
-    if (saved.courses) generate();
   }
+
+  // If an exam date is set on the home page, offer it. Fill the box only
+  // when it is empty, so a deliberately shorter plan is not overwritten.
+  const left = IBHub.daysUntilExam();
+  if (left !== null && left >= 1){
+    const fill = Math.min(left, 90);
+    const note = left > 90 ? ` Plans cover up to 90 days, so it would start 90 days out.` : "";
+    examHint.hidden = false;
+    if (!daysEl.value){
+      daysEl.value = fill;
+      examHint.textContent = `Filled in from your exam date (${left} day${left === 1 ? "" : "s"} away).${note}`;
+    } else if (Number(daysEl.value) !== fill){
+      examHint.innerHTML = `Your exam is ${left} days away.${note} <a href="#" id="useExam">Use ${fill} days</a>`;
+      document.getElementById("useExam").addEventListener("click", e => {
+        e.preventDefault();
+        daysEl.value = fill;
+        examHint.hidden = true;
+        generate();
+      });
+    } else {
+      examHint.hidden = true;
+    }
+  }
+  if (saved && saved.courses) generate();
 });

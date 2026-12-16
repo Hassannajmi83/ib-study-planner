@@ -2,18 +2,22 @@
 
 A clean, focused workspace for IB students. Live at **[ibsurvivalhub.com](https://ibsurvivalhub.com)**.
 
-Most IB study sites are either link dumps or paywalls. This one is five small tools that
-each do one thing, with no account, no tracking and no upsell.
+Most IB study sites are either link dumps or paywalls. This one is a set of small tools that
+each do one thing, with no account, no tracking and no upsell. Light and dark mode, works on
+phones, and everything you type stays in your own browser.
 
 ## What's in it
 
 | Tool | What it does |
 | --- | --- |
-| **Planner** | Takes your hours per day, days until the exam and your subjects, and builds a day-by-day revision schedule. |
-| **Study Quiz** | A few questions about how you currently study, and it recommends a method and a daily routine. |
+| **Exam countdown** | Set your first exam date on the home page. The planner uses it to fill in the days and label each day with a real date. |
+| **Planner** | Takes your hours per day, days until the exam and your subjects, and builds a day-by-day revision schedule you can print or save as PDF. |
+| **Points calculator** | Six subject grades plus TOK and the Extended Essay give your total out of 45, checked against every diploma passing condition. |
+| **Grade Boundaries** | Type a percentage and see the SL and HL grade it gets, and how far you are from the next one (May 2025, Zone A). |
+| **Study Quiz** | A few questions about how you currently study, and it recommends a method and a weekly routine. |
+| **Error Log** | Record every lost mark, why it happened and the rule that fixes it. Filter by subject, export as text. |
 | **Subjects** | Paper structure for each subject, plus exam strategy and the marking traps that cost the most points. |
 | **Resources** | A curated list of legitimate study sites. No piracy, no reposted paid content. |
-| **Grade Boundaries** | Converts marks to grades by subject, session and timezone. |
 
 ## How the planner works
 
@@ -34,6 +38,15 @@ calendar instead of landing in a block. That matters, because a five-day run on 
 is the opposite of spaced repetition.
 
 Inputs are saved to `localStorage`, so the plan is still there when you come back.
+
+## How the points calculator works
+
+Subject grades add up to a maximum of 42. TOK and the Extended Essay combine through the
+IB's core matrix into 0 to 3 more points, and an E in either one is a failing condition.
+The result is then checked against each condition in the IB's published
+[DP passing criteria](https://ibo.org/about-the-ib/what-it-means-to-be-an-ib-student/recognizing-student-achievement/about-assessment/dp-passing-criteria/):
+24 points, no grade 1, at most two 2s, at most three grades of 3 or below, 12 HL points
+(best three if you take four HL) and 9 SL points (5 if you take only two SL), plus CAS.
 
 ## Built with
 
@@ -64,21 +77,24 @@ Opening `index.html` straight from the filesystem mostly works, but pages that r
 ## Project layout
 
 ```
-index.html        Home
+index.html        Home and exam countdown
 planner.html      Revision plan generator      -> planner.js
+points.html       IB points calculator         -> points.js
+boundaries.html   Mark to grade converter      -> boundaries.js (boundary data)
 quiz.html         Study style quiz             -> quiz.js
+errorlog.html     Error log
 subjects.html     Subject guides               -> subjects.json
 resources.html    Curated links
-boundaries.html   Grade boundary converter
-app.js            Shared nav highlighting
-style.css         All styling
+converter.html    Redirects to boundaries.html (old link)
+app.js            Shared: nav, mobile menu, light/dark theme, exam date
+style.css         All styling, built on colour tokens for both themes
 ```
 
 ## Contributing
 
 Grade boundaries and subject details go out of date every session. If you spot something
 wrong, open an issue or send a pull request. Corrections to `subjects.json` and the
-boundary data are especially welcome.
+boundary data in `boundaries.js` are especially welcome.
 
 ## Background
 

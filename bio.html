@@ -4,48 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Biology – IB Survival Hub</title>
+  <script>try{var t=localStorage.getItem("ibhub.theme");if(t)document.documentElement.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
-
-  <!-- Page-only spacing tweaks (ONLY affects this Biology page) -->
-  <style>
-    /* Increase spacing between boxes/cards on this page only */
-    body.bio-page .section { margin-top: 28px; }
-
-    body.bio-page .grid { gap: 22px; }          /* more space between grid items */
-    body.bio-page .grid.grid-3 { gap: 24px; }
-    body.bio-page .grid.grid-2 { gap: 24px; }
-
-    /* Give nested cards a bit more breathing room */
-    body.bio-page .card { border-radius: 18px; }
-    body.bio-page .card .card-inner { padding: 18px 18px; }
-
-    /* Slightly separate stacked blocks inside big cards */
-    body.bio-page .hr { margin: 14px 0; }
-
-    /* Make inner cards feel less cramped visually */
-    body.bio-page h2 { margin-bottom: 8px; }
-    body.bio-page h3 { margin-bottom: 6px; }
-  </style>
+  <script defer src="app.js"></script>
 </head>
-
 <body class="bio-page">
-
-  <!-- Shared Header (HOME VERSION) -->
+  <a class="skip" href="#main">Skip to content</a>
   <header class="siteHeader">
     <div class="navWrap">
       <a class="brand" href="index.html"><span class="brandDot"></span>IB Survival Hub</a>
-      <nav class="nav">
+      <nav class="nav" id="siteNav" aria-label="Main">
         <a href="index.html">Home</a>
         <a href="subjects.html">Subjects</a>
         <a href="planner.html">Planner</a>
         <a href="quiz.html">Study Quiz</a>
-        <a href="resources.html">Resources</a>
+        <a href="points.html">Points</a>
         <a href="boundaries.html">Boundaries</a>
+        <a href="errorlog.html">Error Log</a>
+        <a href="resources.html">Resources</a>
       </nav>
+      <button class="iconBtn" id="themeBtn" type="button" aria-label="Toggle colour theme">☀</button>
+      <button class="iconBtn menuBtn" id="menuBtn" type="button" aria-label="Menu" aria-controls="siteNav" aria-expanded="false">☰</button>
     </div>
   </header>
-
-  <main class="page">
+  <main id="main" class="page">
     <div class="container">
 
       <!-- HERO -->
@@ -212,31 +195,21 @@
         </div>
       </section>
 
-      <div class="footer">Biology page — IB Survival Hub</div>
-
     </div>
   </main>
-
-  <script src="app.js"></script>
-<footer class="siteFooter">
-  <div class="footerLegal">
-
-    <p>
-      This website is open-source on 
-      <a href="https://github.com/Hassannajmi83/ib-study-planner" target="_blank" rel="noopener">
-        GitHub
-      </a>. 
-      If there are inaccurate or outdated conversions, please submit a pull request in the repository!
-    </p>
-
-    <p>
-      Disclaimer: This work/product/service has been developed independently from and is not endorsed by the International Baccalaureate Organization. 
-      International Baccalaureate, Baccalauréat International, Bachillerato Internacional and IB are registered trademarks owned by the International Baccalaureate Organization.
-    </p>
-
-  </div>
-</footer>
-
-  
+  <footer class="siteFooter">
+    <div class="footerInner">
+      <div class="footerTop">
+        <a class="brand" href="index.html"><span class="brandDot"></span>IB Survival Hub</a>
+        <nav class="footerLinks" aria-label="Footer">
+          <a href="https://github.com/Hassannajmi83/ib-study-planner" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Hassannajmi83/ib-study-planner/issues" target="_blank" rel="noopener">Report a mistake</a>
+          <a href="resources.html">Resources</a>
+        </nav>
+      </div>
+      <p class="footerLegal">Open source and free, with no accounts and no tracking. Spotted an outdated boundary or paper detail? Open an issue or a pull request on GitHub.</p>
+      <p class="footerLegal">Developed independently from, and not endorsed by, the International Baccalaureate Organization. International Baccalaureate, Baccalauréat International, Bachillerato Internacional and IB are registered trademarks owned by the International Baccalaureate Organization.</p>
+    </div>
+  </footer>
 </body>
 </html>
