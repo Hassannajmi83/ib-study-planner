@@ -470,3 +470,18 @@ a.toolCard:hover .arrow{transform:translateX(3px); color:var(--accent-text)}
   *{transition:none !important}
 }
 .card .pill + h3,.card .badge + h3{margin-top:12px}
+
+/* ====== Phone polish ====== */
+input[type="date"]{min-height:46px; -webkit-appearance:none; appearance:none; text-align:left}
+input[type="date"]::-webkit-date-and-time-value{text-align:left}
+@media (max-width: 640px){
+  .page,.container{padding-top:24px}
+  .homeHero{padding:18px 0 6px}
+  .countdown{flex-direction:column; align-items:stretch; gap:16px}
+  .countForm{margin-left:0; display:grid; grid-template-columns:1fr auto; align-items:end}
+  .countForm > div{grid-column:1 / -1}
+  .countForm input{width:100%}
+  .countForm button{width:100%}
+  .countBig{font-size:40px}
+  .heroActions .btn{flex:1 1 100%}
+}
